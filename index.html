@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo de Productos</title>
+  <style>
+    :root {
+      --primario: #111827;
+      --acento: #2563eb;
+      --whatsapp: #25d366;
+      --tiktok: #000000;
+      --fondo: #f3f4f6;
+      --tarjeta: #ffffff;
+      --texto: #1f2937;
+      --secundario: #6b7280;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--fondo);
+      color: var(--texto);
+      padding-bottom: 40px;
+    }
+
+    /* BANNER SUPERIOR DE LO NUEVO */
+    .banner {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      color: white;
+      padding: 48px 20px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .etiqueta-nuevo {
+      display: inline-block;
+      background-color: var(--acento);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .banner h1 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .banner p {
+      color: #cbd5e1;
+      max-width: 550px;
+      margin: 0 auto;
+    }
+
+    /* FILTROS POR CATEGORÍA */
+    .filtros {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 0 16px;
+      margin-bottom: 24px;
+    }
+
+    .btn-filtro {
+      border: 1px solid #d1d5db;
+      background: white;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .btn-filtro.activo,
+    .btn-filtro:hover {
+      background: var(--primario);
+      color: white;
+      border-color: var(--primario);
+    }
+
+    /* CUADRÍCULA DE PRODUCTOS */
+    .contenedor {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .grid-productos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .tarjeta {
+      background: var(--tarjeta);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tarjeta:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .tarjeta img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      background-color: #e5e7eb;
+    }
+
+    .tarjeta-info {
+      padding: 14px;
+    }
+
+    .tarjeta-categoria {
+      font-size: 0.75rem;
+      color: var(--acento);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .tarjeta-titulo {
+      font-size: 1.05rem;
+      margin: 4px 0 8px;
+    }
+
+    .tarjeta-precio {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primario);
+    }
+
+    /* VENTANA EMERGENTE (MODAL) */
+    .modal-fondo {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-fondo.abierto {
+      display: flex;
+    }
+
+    .modal-contenido {
+      background: white;
+      border-radius: 16px;
+      max-width: 440px;
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      animation: aparecer 0.2s ease-out;
+    }
+
+    @keyframes aparecer {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .btn-cerrar {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(255, 255, 255, 0.9);
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .modal-contenido img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+
+    .modal-detalles {
+      padding: 20px;
+    }
+
+    .modal-detalles h2 {
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+    }
+
+    .modal-precio {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--acento);
+      margin-bottom: 12px;
+    }
+
+    .modal-descripcion {
+      color: var(--secundario);
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    /* BOTONES DE CONTACTO */
+    .botones-contacto {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-whatsapp,
+    .btn-tiktok {
+      display: block;
+      width: 100%;
+      text-align: center;
+      color: white;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 14px;
+      border-radius: 10px;
+      transition: filter 0.2s;
+    }
+
+    .btn-whatsapp {
+      background-color: var(--whatsapp);
+    }
+
+    .btn-tiktok {
+      background-color: var(--tiktok);
+    }
+
+    .btn-whatsapp:hover,
+    .btn-tiktok:hover {
+      filter: brightness(0.9);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BANNER DE LO NUEVO -->
+  <header class="banner">
+    <span class="etiqueta-nuevo">Lo Nuevo</span>
+    <h1>Colección Destacada</h1>
+    <p>Descubre los últimos lanzamientos en perfumes, ropa y tecnología. Toca cualquier producto para ver detalles y hacer tu pedido.</p>
+  </header>
+
+  <!-- FILTROS -->
+  <nav class="filtros">
+    <button class="btn-filtro activo" onclick="filtrar('Todos', this)">Todos</button>
+    <button class="btn-filtro" onclick="filtrar('Perfumes', this)">Perfumes</button>
+    <button class="btn-filtro" onclick="filtrar('Ropa', this)">Ropa</button>
+    <button class="btn-filtro" onclick="filtrar('Tecnología', this)">Tecnología</button>
+  </nav>
+
+  <!-- CUADRÍCULA -->
+  <main class="contenedor">
+    <section id="gridProductos" class="grid-productos"></section>
+  </main>
+
+  <!-- MODAL DE DETALLE -->
+  <div id="modalProducto" class="modal-fondo" onclick="cerrarModal()">
+    <div class="modal-contenido" onclick="event.stopPropagation()">
+      <button class="btn-cerrar" onclick="cerrarModal()">×</button>
+      <img id="modalImg" src="" alt="" />
+      <div class="modal-detalles">
+        <span id="modalCat" class="tarjeta-categoria"></span>
+        <h2 id="modalTitulo"></h2>
+        <div id="modalPrecio" class="modal-precio"></div>
+        <p id="modalDesc" class="modal-descripcion"></p>
+
+        <div class="botones-contacto">
+          <a id="modalWhatsapp" class="btn-whatsapp" href="#" target="_blank" rel="noopener">
+            Pedir por WhatsApp
+          </a>
+          <a id="modalTiktok" class="btn-tiktok" href="#" target="_blank" rel="noopener">
+            Pedir por TikTok
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. CONFIGURA AQUÍ TUS DATOS DE CONTACTO
+    const TELEFONO_WHATSAPP = "593999999999";
+    const URL_TIKTOK = "https://www.tiktok.com/@m.t40493";
+
+    // 2. AGREGA O EDITA TUS PRODUCTOS AQUÍ
+    const productos = [
+      {
+        nombre: "Perfume Árabe Oud Gold 100ml",
+        categoria: "Perfumes",
+        precio: "$45.00",
+        descripcion: "Fragancia intensa con notas amaderadas, ámbar y vainilla. Excelente fijación de más de 10 horas.",
+        imagen: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        nombre: "Chaqueta Urbana Oversize",
+        categoria: "Ropa",
+        precio: "$38.00",
+        descripcion: "Tela impermeable ligera con forro interno suave. Disponible en tallas S, M, L y XL.",
+        imagen: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        nombre: "Audífonos Inalámbricos Pro ANC",
+        categoria: "Tecnología",
+        precio: "$55.00",
+        descripcion: "Cancelación activa de ruido, estuche de carga rápida USB-C y hasta 24 horas de batería.",
+        imagen: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        nombre: "Smartwatch Deportivo AMOLED",
+        categoria: "Tecnología",
+        precio: "$62.00",
+        descripcion: "Pantalla táctil de alta definición, monitor cardíaco, notificaciones y resistencia al agua IP68.",
+        imagen: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80"
+      }
+    ];
+
+    const grid = document.getElementById("gridProductos");
+    const modal = document.getElementById("modalProducto");
+
+    function renderizarProductos(lista) {
+      grid.innerHTML = "";
+      lista.forEach((prod) => {
+        const card = document.createElement("article");
+        card.className = "tarjeta";
+        card.innerHTML = `
+          <img src="${prod.imagen}" alt="${prod.nombre}" loading="lazy" />
+          <div class="tarjeta-info">
+            <span class="tarjeta-categoria">${prod.categoria}</span>
+            <h3 class="tarjeta-titulo">${prod.nombre}</h3>
+            <div class="tarjeta-precio">${prod.precio}</div>
+          </div>
+        `;
+        card.onclick = () => abrirModal(prod);
+        grid.appendChild(card);
+      });
+    }
+
+    function filtrar(categoria, boton) {
+      document.querySelectorAll(".btn-filtro").forEach(b => b.classList.remove("activo"));
+      boton.classList.add("activo");
+
+      if (categoria === "Todos") {
+        renderizarProductos(productos);
+      } else {
+        renderizarProductos(productos.filter(p => p.categoria === categoria));
+      }
+    }
+
+    function abrirModal(prod) {
+      document.getElementById("modalImg").src = prod.imagen;
+      document.getElementById("modalCat").textContent = prod.categoria;
+      document.getElementById("modalTitulo").textContent = prod.nombre;
+      document.getElementById("modalPrecio").textContent = prod.precio;
+      document.getElementById("modalDesc").textContent = prod.descripcion;
+
+      const mensaje = `Hola, me interesa el producto ${prod.nombre} (${prod.precio})`;
+
+      // Configurar enlace de WhatsApp
+      const urlWhatsapp = `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
+      document.getElementById("modalWhatsapp").href = urlWhatsapp;
+
+      // Configurar enlace de TikTok + copiado automático del mensaje
+      const btnTiktok = document.getElementById("modalTiktok");
+      btnTiktok.href = URL_TIKTOK;
+      btnTiktok.onclick = () => {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(mensaje);
+        }
+      };
+
+      modal.classList.add("abierto");
+    }
+
+    function cerrarModal() {
+      modal.classList.remove("abierto");
+    }
+
+    // Cargar todos los productos al iniciar
+    renderizarProductos(productos);
+  </script>
+</body>
+</html>
