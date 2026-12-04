@@ -7,7 +7,10 @@
   <style>
     :root {
       --primario: #111827;
-      --acento: #2563eb;
+      --acento: #b91c1c;
+      --navidad-rojo: #991b1b;
+      --navidad-verde: #064e3b;
+      --navidad-dorado: #facc15;
       --whatsapp: #25d366;
       --tiktok: #000000;
       --fondo: #f3f4f6;
@@ -29,36 +32,51 @@
       padding-bottom: 40px;
     }
 
-    /* BANNER SUPERIOR DE LO NUEVO */
+    /* BANNER SUPERIOR NAVIDEÑO */
     .banner {
-      background: linear-gradient(135deg, #1e293b, #0f172a);
+      background: linear-gradient(135deg, var(--navidad-rojo) 0%, #7f1d1d 45%, var(--navidad-verde) 100%);
       color: white;
-      padding: 48px 20px;
+      padding: 54px 20px;
       text-align: center;
       margin-bottom: 24px;
+      border-bottom: 4px solid var(--navidad-dorado);
+      box-shadow: 0 4px 14px rgba(153, 27, 27, 0.25);
     }
 
     .etiqueta-nuevo {
       display: inline-block;
-      background-color: var(--acento);
-      font-size: 0.75rem;
-      font-weight: 700;
+      background-color: var(--navidad-dorado);
+      color: #450a0a;
+      font-size: 0.78rem;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 1px;
-      padding: 4px 12px;
+      letter-spacing: 1.2px;
+      padding: 5px 14px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .banner h1 {
-      font-size: 2rem;
-      margin-bottom: 8px;
+      font-size: clamp(1.9rem, 4vw, 2.75rem);
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
     }
 
-    .banner p {
-      color: #cbd5e1;
-      max-width: 550px;
+    .banner .subtitulo-navidad {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #fef08a;
+      margin-bottom: 6px;
+    }
+
+    .banner .descripcion-navidad {
+      color: #f1f5f9;
+      font-size: 1.02rem;
+      max-width: 580px;
       margin: 0 auto;
+      line-height: 1.5;
     }
 
     /* FILTROS POR CATEGORÍA */
@@ -83,9 +101,9 @@
 
     .btn-filtro.activo,
     .btn-filtro:hover {
-      background: var(--primario);
+      background: var(--navidad-rojo);
       color: white;
-      border-color: var(--primario);
+      border-color: var(--navidad-rojo);
     }
 
     /* CUADRÍCULA DE PRODUCTOS */
@@ -144,6 +162,39 @@
       font-weight: 700;
       font-size: 1.1rem;
       color: var(--primario);
+    }
+
+    /* AVISO DE PRÓXIMAMENTE */
+    .mensaje-proximamente {
+      grid-column: 1 / -1;
+      background: white;
+      border: 2px dashed #d1d5db;
+      border-radius: 16px;
+      padding: 48px 20px;
+      text-align: center;
+    }
+
+    .mensaje-proximamente span {
+      display: inline-block;
+      background: #fef2f2;
+      color: var(--navidad-rojo);
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .mensaje-proximamente h3 {
+      font-size: 1.5rem;
+      color: var(--primario);
+      margin-bottom: 6px;
+    }
+
+    .mensaje-proximamente p {
+      color: var(--secundario);
     }
 
     /* VENTANA EMERGENTE (MODAL) */
@@ -255,11 +306,12 @@
 </head>
 <body>
 
-  <!-- BANNER DE LO NUEVO -->
+  <!-- BANNER NAVIDEÑO -->
   <header class="banner">
-    <span class="etiqueta-nuevo">Lo Nuevo</span>
-    <h1>Colección Destacada</h1>
-    <p>Descubre los últimos lanzamientos en perfumes, ropa y tecnología. Toca cualquier producto para ver detalles y hacer tu pedido.</p>
+    <span class="etiqueta-nuevo">🎄 Especial Navidad</span>
+    <h1>PRODUCTOS DE TEMPORADA</h1>
+    <p class="subtitulo-navidad">¿No sabes qué regalar para Navidad?</p>
+    <p class="descripcion-navidad">Aquí encuentras lo más top y en tendencia para sorprender esta Navidad.</p>
   </header>
 
   <!-- FILTROS -->
@@ -306,32 +358,32 @@
     // 2. AGREGA O EDITA TUS PRODUCTOS AQUÍ
     const productos = [
       {
-        nombre: "Perfume Árabe Oud Gold 100ml",
-        categoria: "Perfumes",
-        precio: "$45.00",
-        descripcion: "Fragancia intensa con notas amaderadas, ámbar y vainilla. Excelente fijación de más de 10 horas.",
-        imagen: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80"
-      },
-      {
-        nombre: "Chaqueta Urbana Oversize",
+        nombre: "Nike Asuna Slide",
         categoria: "Ropa",
-        precio: "$38.00",
-        descripcion: "Tela impermeable ligera con forro interno suave. Disponible en tallas S, M, L y XL.",
-        imagen: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=600&q=80"
+        precio: "$20.00",
+        descripcion: "Sandalias versátiles con pisada suave y ajuste regulable pensadas para el confort de todo el día. Tallas: Tenemos de la talla 38 hasta la 45. Colores: Negro, gris, rojo, blanco y café.",
+        imagen: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcStXkH9PPpXfUkIMD3ulrb4JOX0Hq10gwl6WX_A9PNQTfnF9mc776o0bJQ&s=10"
       },
       {
-        nombre: "Audífonos Inalámbricos Pro ANC",
-        categoria: "Tecnología",
-        precio: "$55.00",
-        descripcion: "Cancelación activa de ruido, estuche de carga rápida USB-C y hasta 24 horas de batería.",
-        imagen: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80"
+        nombre: "Quiksilver Surfsilk New Wave 20\"",
+        categoria: "Ropa",
+        precio: "$25.00",
+        descripcion: "Boardshort de estilo moderno con tejido resistente, secado rápido y libertad de movimiento para la playa o el día a día. Tallas: Tenemos de la talla 30 hasta la 40. Colores: Azul marino, multicolor, anaranjada, negra y café.",
+        imagen: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHK5JsTWQE_JjvvfXRiP3N3FYXykRf1wG7EQQPVSkNZgKc66eENc4_cJ8&s=10"
       },
       {
-        nombre: "Smartwatch Deportivo AMOLED",
+        nombre: "AirPods Pro 3",
         categoria: "Tecnología",
-        precio: "$62.00",
-        descripcion: "Pantalla táctil de alta definición, monitor cardíaco, notificaciones y resistencia al agua IP68.",
-        imagen: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80"
+        precio: "$25.00",
+        descripcion: "AirPods Pro 3 con diseño ergonómico en canal auditivo, audio envolvente de alta claridad y estuche compacto ideal para música, llamadas y uso diario.",
+        imagen: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTms8OG3It9r4TdYUY_ZNay9itdj1g5BcMLBMwAwfCS1ZNdFMqok8cXsOr0&s=10"
+      },
+      {
+        nombre: "AirPods 4ta Generación (Calidad 1.1)",
+        categoria: "Tecnología",
+        precio: "$25.00",
+        descripcion: "AirPods 4ta Generación calidad 1.1 con acabado premium, ajuste cómodo y conexión práctica; una opción de regalo moderna y funcional para esta temporada.",
+        imagen: "https://ec.tiendasishop.com/cdn/shop/files/IMG-14858596_4709cc1e-90a8-49a8-b0b9-f8a358f4e811.jpg?v=1738718780&width=1214"
       }
     ];
 
@@ -340,6 +392,18 @@
 
     function renderizarProductos(lista) {
       grid.innerHTML = "";
+
+      if (lista.length === 0) {
+        grid.innerHTML = `
+          <div class="mensaje-proximamente">
+            <span>Sección en preparación</span>
+            <h3>Próximamente</h3>
+            <p>Muy pronto tendremos disponibles nuestras nuevas fragancias para ti.</p>
+          </div>
+        `;
+        return;
+      }
+
       lista.forEach((prod) => {
         const card = document.createElement("article");
         card.className = "tarjeta";
